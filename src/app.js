@@ -33,6 +33,10 @@ export class App {
 
     keyHandler(ev) {
         if (activeBitmap !== null) {
+            if (ev.repeat && ev.key !== '+' && ev.key !== '-') {
+                // auto-repeated keydown would toggle fill/wipe/area on and off while the key is held
+                return;
+            }
             keyPressed = ev.type === 'keydown' ? ev.key : -1;
 
             if (keyPressed === 'Control' || keyPressed === 'w' || keyPressed === 'W') {
